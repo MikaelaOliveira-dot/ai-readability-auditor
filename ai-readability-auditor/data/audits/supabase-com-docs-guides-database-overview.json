@@ -1,0 +1,162 @@
+{
+  "url": "https://supabase.com/docs/guides/database/overview",
+  "final_url": "https://supabase.com/docs/guides/database/overview",
+  "audited_at": "2026-12-30 18:58:38 UTC",
+  "http_status": 200,
+  "response_time_ms": 509,
+  "page_title": "Database | Supabase Docs",
+  "crawler_access": {
+    "robots_url": "https://supabase.com/robots.txt",
+    "robots_found": true,
+    "robots_status_code": 200,
+    "bot_results": [
+      {
+        "bot": "GPTBot",
+        "purpose": "OpenAI model training",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "purpose": "ChatGPT Search indexing",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "ChatGPT-User",
+        "purpose": "ChatGPT live browsing",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "ClaudeBot",
+        "purpose": "Anthropic indexing & training",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "Claude-Web",
+        "purpose": "Claude web retrieval",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "Google-Extended",
+        "purpose": "Google Gemini / AI training control",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "PerplexityBot",
+        "purpose": "Perplexity answer engine",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      },
+      {
+        "bot": "CCBot",
+        "purpose": "Common Crawl pretraining corpus",
+        "status": "Allowed",
+        "rule": "Wildcard (*): Allow /"
+      }
+    ],
+    "meta_robots": [
+      "robots: index, follow"
+    ],
+    "x_robots_tag": [
+      "all"
+    ],
+    "restrictive_flags": [],
+    "allowed_count": 8,
+    "total_bots": 8,
+    "pillar_score": 100
+  },
+  "structured_data": {
+    "jsonld_block_count": 2,
+    "entity_count": 2,
+    "detected_types": [
+      "TechArticle",
+      "BreadcrumbList"
+    ],
+    "high_value_types": [
+      "TechArticle",
+      "BreadcrumbList"
+    ],
+    "entities": [
+      {
+        "schema_type": "TechArticle",
+        "is_high_value": true,
+        "present_fields": [
+          "headline",
+          "description",
+          "dateModified"
+        ],
+        "missing_fields": [
+          "author"
+        ]
+      },
+      {
+        "schema_type": "BreadcrumbList",
+        "is_high_value": true,
+        "present_fields": [
+          "itemListElement"
+        ],
+        "missing_fields": []
+      }
+    ],
+    "missing_core_fields": [
+      "author"
+    ],
+    "pillar_score": 94
+  },
+  "rag_structure": {
+    "h1_text": null,
+    "h1_empty_in_html": true,
+    "has_bluf_intro": true,
+    "bluf_word_count": 10,
+    "bluf_has_definition_signal": false,
+    "bluf_excerpt": "Use Supabase to connect, manage, and secure your Postgres database.",
+    "h2_h3_count": 2,
+    "question_heading_count": 0,
+    "clear_heading_count": 1,
+    "clear_heading_ratio": 0.5,
+    "table_count": 0,
+    "list_count": 3,
+    "code_block_count": 0,
+    "paragraph_count": 9,
+    "avg_paragraph_words": 11.4,
+    "max_paragraph_words": 40,
+    "wall_of_text_count": 0,
+    "total_word_count": 352,
+    "rag_score": 56
+  },
+  "overall_score": 77,
+  "grade": "C",
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "pillar": "RAG Structure",
+      "message": "Ensure the <h1> renders visible text in server-side HTML (an empty <h1> tag was found — likely client-side hydrated)."
+    },
+    {
+      "priority": "MEDIUM",
+      "pillar": "Structured Data",
+      "message": "Add FAQPage schema for key Q&A sections to boost answer-engine extraction."
+    },
+    {
+      "priority": "MEDIUM",
+      "pillar": "Structured Data",
+      "message": "Populate missing core JSON-LD fields for freshness & authority: author."
+    },
+    {
+      "priority": "LOW",
+      "pillar": "RAG Structure",
+      "message": "Add a summary or comparison <table> where applicable to increase RAG citability."
+    },
+    {
+      "priority": "LOW",
+      "pillar": "RAG Structure",
+      "message": "Reframe select <h2>/<h3> headings as direct user questions to match conversational queries."
+    }
+  ],
+  "error": null
+}
