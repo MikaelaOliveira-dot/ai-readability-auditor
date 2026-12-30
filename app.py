@@ -7,7 +7,9 @@ auditor.py with zero duplicated parsing or scoring logic.
 
 from __future__ import annotations
 
+import html
 import json
+import re
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -103,6 +105,20 @@ st.markdown(
       .action-HIGH { border-left-color: #F87171; }
       .action-MEDIUM { border-left-color: #FBBF24; }
       .action-LOW { border-left-color: #38BDF8; }
+      .action-msg {
+        margin: 8px 0;
+        color: #F1F5F9;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .action-msg code {
+        background: #1E293B;
+        color: #E2E8F0;
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 0.85em;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -404,6 +420,12 @@ def render_single_page_detail(report: PageAuditReport) -> None:
         st.dataframe(rag_rows, width="stretch", hide_index=True)
 
 
+def format_action_message(message: str) -> str:
+    """Escape HTML safely and render tag mentions like <h1> as inline <code>."""
+    escaped = html.escape(message)
+    return re.sub(r"&lt;(/?[a-zA-Z0-9]+)&gt;", r"<code>&lt;\1&gt;</code>", escaped)
+
+
 def render_action_plan(reports: list[PageAuditReport]) -> None:
     st.subheader("Editorial & AEO Action Plan")
 
@@ -440,15 +462,19 @@ def render_action_plan(reports: list[PageAuditReport]) -> None:
 
         st.markdown(f"#### {priority} Priority ({len(items)})")
         for prio, pillar, msg, pages in items:
-            pages_html = "".join(f'<span class="pill pill-muted">{pg}</span>' for pg in pages)
+            safe_pillar = html.escape(pillar)
+            safe_msg = format_action_message(msg)
+            pages_html = "".join(
+                f'<span class="pill pill-muted">{html.escape(pg)}</span>' for pg in pages
+            )
             st.markdown(
                 f"""
                 <div class="action-card action-{prio}">
                   <div>
                     <span class="pill {pill_class_map[prio]}">{prio}</span>
-                    <span class="pill pill-purple">{pillar}</span>
+                    <span class="pill pill-purple">{safe_pillar}</span>
                   </div>
-                  <div style="margin: 6px 0; color: #F1F5F9; font-size: 0.93rem;">{msg}</div>
+                  <p class="action-msg">{safe_msg}</p>
                   <div>{pages_html}</div>
                 </div>
                 """,
