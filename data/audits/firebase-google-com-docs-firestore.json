@@ -1,0 +1,132 @@
+{
+  "url": "https://firebase.google.com/docs/firestore",
+  "final_url": "https://firebase.google.com/docs/firestore",
+  "audited_at": "2026-12-30 18:58:40 UTC",
+  "http_status": 200,
+  "response_time_ms": 1200,
+  "page_title": "Firestore | Firebase",
+  "crawler_access": {
+    "robots_url": "https://firebase.google.com/robots.txt",
+    "robots_found": true,
+    "robots_status_code": 200,
+    "bot_results": [
+      {
+        "bot": "GPTBot",
+        "purpose": "OpenAI model training",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "purpose": "ChatGPT Search indexing",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "ChatGPT-User",
+        "purpose": "ChatGPT live browsing",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "ClaudeBot",
+        "purpose": "Anthropic indexing & training",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "Claude-Web",
+        "purpose": "Claude web retrieval",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "Google-Extended",
+        "purpose": "Google Gemini / AI training control",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "PerplexityBot",
+        "purpose": "Perplexity answer engine",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      },
+      {
+        "bot": "CCBot",
+        "purpose": "Common Crawl pretraining corpus",
+        "status": "Allowed",
+        "rule": "Wildcard (*): No blocking rule"
+      }
+    ],
+    "meta_robots": [],
+    "x_robots_tag": [],
+    "restrictive_flags": [],
+    "allowed_count": 8,
+    "total_bots": 8,
+    "pillar_score": 100
+  },
+  "structured_data": {
+    "jsonld_block_count": 1,
+    "entity_count": 1,
+    "detected_types": [
+      "BreadcrumbList"
+    ],
+    "high_value_types": [
+      "BreadcrumbList"
+    ],
+    "entities": [
+      {
+        "schema_type": "BreadcrumbList",
+        "is_high_value": true,
+        "present_fields": [
+          "itemListElement"
+        ],
+        "missing_fields": []
+      }
+    ],
+    "missing_core_fields": [
+      "headline",
+      "description",
+      "author",
+      "dateModified"
+    ],
+    "pillar_score": 55
+  },
+  "rag_structure": {
+    "h1_text": "Cloud Firestore",
+    "h1_empty_in_html": false,
+    "has_bluf_intro": true,
+    "bluf_word_count": 20,
+    "bluf_has_definition_signal": false,
+    "bluf_excerpt": "Use the flexible, scalable NoSQL cloud database from Google Cloud to store and sync data for client and server-side development.",
+    "h2_h3_count": 4,
+    "question_heading_count": 1,
+    "clear_heading_count": 3,
+    "clear_heading_ratio": 0.75,
+    "table_count": 2,
+    "list_count": 2,
+    "code_block_count": 0,
+    "paragraph_count": 9,
+    "avg_paragraph_words": 46.9,
+    "max_paragraph_words": 92,
+    "wall_of_text_count": 0,
+    "total_word_count": 798,
+    "rag_score": 80
+  },
+  "overall_score": 81,
+  "grade": "B",
+  "recommendations": [
+    {
+      "priority": "MEDIUM",
+      "pillar": "Structured Data",
+      "message": "Add FAQPage schema for key Q&A sections to boost answer-engine extraction."
+    },
+    {
+      "priority": "MEDIUM",
+      "pillar": "Structured Data",
+      "message": "Populate missing core JSON-LD fields for freshness & authority: headline, description, author, dateModified."
+    }
+  ],
+  "error": null
+}
