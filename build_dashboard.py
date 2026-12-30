@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 DEFAULT_INPUT_DIR = Path("data") / "audits"
 DEFAULT_OUTPUT_FILE = Path("dashboard.html")
+LIVE_APP_URL = "https://ai-readability-auditor.streamlit.app/"
 
 
 def make_short_label(url: str) -> str:
@@ -261,6 +262,19 @@ def build_html(audits: list[dict[str, Any]]) -> str:
     .btn:hover {{
       border-color: var(--accent);
       background: var(--surface-2);
+    }}
+
+    .btn-primary {{
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }}
+
+    .btn-primary:hover {{
+      background: var(--accent);
+      color: #0b0f17;
     }}
 
     /* KPI Grid */
@@ -573,6 +587,14 @@ def build_html(audits: list[dict[str, Any]]) -> str:
         <p class="meta-subtitle" id="meta-subtitle">Generated {generated_at}</p>
       </div>
       <div class="header-actions">
+        <a
+          class="btn btn-primary"
+          href="{LIVE_APP_URL}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ⚡ Audit Live URL ↗
+        </a>
         <button class="btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
           <span id="theme-icon">☀</span>
           <span id="theme-label">Light Mode</span>

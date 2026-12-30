@@ -132,6 +132,19 @@
       background: var(--surface-2);
     }
 
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #0b0f17;
+    }
+
     /* KPI Grid */
     .kpi-grid {
       display: grid;
@@ -439,9 +452,17 @@
       <div class="brand">
         <span class="brand-eyebrow">AI Readability &amp; AEO/GEO Auditor</span>
         <h1>Competitive AI-Readability Benchmark</h1>
-        <p class="meta-subtitle" id="meta-subtitle">Generated 2026-12-30 18:58:48 UTC</p>
+        <p class="meta-subtitle" id="meta-subtitle">Generated 2026-12-30 22:29:44 UTC</p>
       </div>
       <div class="header-actions">
+        <a
+          class="btn btn-primary"
+          href="https://ai-readability-auditor.streamlit.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ⚡ Audit Live URL ↗
+        </a>
         <button class="btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
           <span id="theme-icon">☀</span>
           <span id="theme-label">Light Mode</span>
@@ -578,7 +599,7 @@
       const avgRag = avg(valid.map(d => d.rag_structure?.rag_score || 0));
 
       const subtitle = document.getElementById("meta-subtitle");
-      subtitle.textContent = `${valid.length} page(s) benchmarked • Generated 2026-12-30 18:58:48 UTC`;
+      subtitle.textContent = `${valid.length} page(s) benchmarked • Generated 2026-12-30 22:29:44 UTC`;
 
       const cards = [
         {

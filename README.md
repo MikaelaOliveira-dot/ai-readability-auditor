@@ -1,5 +1,7 @@
 # AI Readability Auditor
 
+[![Live Interactive App](https://img.shields.io/badge/Live_Demo-Streamlit_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ai-readability-auditor.streamlit.app/)
+
 A lightweight, open-source Technical SEO, **AEO (Answer Engine Optimization)**, and **GEO (Generative Engine Optimization)** CLI tool that audits how prepared any web page is to be crawled, parsed, and cited by AI answer engines — including **ChatGPT Search**, **Claude**, **Perplexity**, and **Google AI Overviews**.
 
 Built for DevTools, B2B SaaS, and technical documentation teams who want deterministic, versionable audits in CI or local workflows without paid API keys or headless browser overhead.
@@ -41,7 +43,9 @@ URL(s) ──► HTTP Fetcher (realistic UA, redirects, X-Robots-Tag)
               ▼
       Scoring Engine (0–100) + Prioritized Recommendations
               │
-              ├──► Rich Terminal Dashboard
+              ├──► Rich Terminal Dashboard (`auditor.py`)
+              ├──► Interactive Streamlit Web App (`app.py` — live audits & benchmark explorer)
+              ├──► Static HTML Benchmark Dashboard (`build_dashboard.py` → `dashboard.html`)
               └──► Versionable Exports (Markdown & JSON)
 ```
 
@@ -67,6 +71,18 @@ pip install -r requirements.txt
 ---
 
 ## Usage
+
+### Interactive Web App (No Setup Required)
+
+Test any live URL directly in your browser without installing anything:
+
+👉 **[Launch AI Readability Auditor (Streamlit App)](https://ai-readability-auditor.streamlit.app/)**
+
+You can also run the interactive Streamlit web interface (`app.py`) locally after installing dependencies:
+
+```bash
+streamlit run app.py
+```
 
 ### Audit a single URL
 
