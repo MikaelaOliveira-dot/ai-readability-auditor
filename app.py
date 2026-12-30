@@ -245,10 +245,10 @@ def run_live_audits(urls: list[str], timeout: float) -> list[PageAuditReport]:
     rag_auditor = RagStructureAuditor()
 
     reports: list[PageAuditReport] = []
-    progress = st.progress(0, text="Iniciando auditoria...")
+    progress = st.progress(0, text="Starting audit...")
     total = len(urls)
     for idx, raw_url in enumerate(urls, start=1):
-        progress.progress(idx / total, text=f"Auditando ({idx}/{total}): {raw_url}")
+        progress.progress(idx / total, text=f"Auditing ({idx}/{total}): {raw_url}")
         report = audit_url(
             raw_url=raw_url,
             session=session,
@@ -270,7 +270,7 @@ def run_live_audits(urls: list[str], timeout: float) -> list[PageAuditReport]:
 def render_top_kpis(reports: list[PageAuditReport]) -> None:
     valid = [r for r in reports if not r.error]
     if not valid:
-        st.error("Nenhuma URL foi auditada com sucesso. Verifique os erros abaixo.")
+        st.error("No URLs were audited successfully. Review the errors below.")
         return
 
     if len(valid) == 1:
@@ -317,7 +317,7 @@ def render_top_kpis(reports: list[PageAuditReport]) -> None:
 
 def render_single_page_detail(report: PageAuditReport) -> None:
     if report.error:
-        st.error(f"Falha ao auditar `{report.url}`: {report.error}")
+        st.error(f"Failed to audit `{report.url}`: {report.error}")
         return
 
     st.markdown(
@@ -382,7 +382,7 @@ def render_single_page_detail(report: PageAuditReport) -> None:
             ]
             st.dataframe(entity_rows, width="stretch", hide_index=True)
         else:
-            st.warning("Nenhum bloco JSON-LD detectado nesta página.")
+            st.warning("No JSON-LD structured data detected on this page.")
 
         if sd.missing_core_fields:
             st.caption(f"Missing core editorial fields: `{', '.join(sd.missing_core_fields)}`")
@@ -439,14 +439,14 @@ def render_action_plan(reports: list[PageAuditReport]) -> None:
                 grouped[key].append(label)
 
     if not grouped:
-        st.success("Nenhum gargalo crítico encontrado.")
+        st.success("No critical bottlenecks detected.")
         return
 
     priorities = ["HIGH", "MEDIUM", "LOW"]
     pill_class_map = {"HIGH": "pill-red", "MEDIUM": "pill-yellow", "LOW": "pill-blue"}
 
     selected = st.multiselect(
-        "Filtrar por severidade",
+        "Filter by severity",
         options=priorities,
         default=priorities,
         label_visibility="collapsed",
@@ -490,14 +490,14 @@ def render_downloads(reports: list[PageAuditReport]) -> None:
 
     d1, d2, _ = st.columns([1, 1, 2])
     d1.download_button(
-        label="⬇ Download Markdown Report (.md)",
+        label="Download Markdown Report (.md)",
         data=md_content,
         file_name=f"ai-readability-audit-{timestamp}.md",
         mime="text/markdown",
         width="stretch",
     )
     d2.download_button(
-        label="⬇ Download JSON Report (.json)",
+        label="Download JSON Data (.json)",
         data=json_content,
         file_name=f"ai-readability-audit-{timestamp}.json",
         mime="application/json",
@@ -515,8 +515,8 @@ st.markdown(
       <div>
         <h1 style="margin: 0; font-size: 2rem;">AI Readability &amp; AEO/GEO Auditor</h1>
         <p style="color: #94A3B8; margin-top: 4px; font-size: 0.98rem;">
-          Auditoria técnica de prontidão para motores de resposta de IA (ChatGPT Search, Claude, Perplexity e Google AI Overviews)
-          nos 3 pilares: <strong>Crawler Access</strong> (30%), <strong>JSON-LD Grounding</strong> (20%) e <strong>RAG Extractability</strong> (50%).
+          Technical readiness audit for AI answer engines (ChatGPT Search, Claude, Perplexity, and Google AI Overviews)
+          across 3 pillars: <strong>Crawler Access</strong> (30%), <strong>JSON-LD Grounding</strong> (20%), and <strong>RAG Extractability</strong> (50%).
         </p>
       </div>
       <a class="repo-link" href="{REPO_URL}" target="_blank" rel="noopener noreferrer">
@@ -529,32 +529,33 @@ st.markdown(
 
 # Sidebar Controls
 with st.sidebar:
-    st.header("Configuração da Auditoria")
+    st.header("Audit Configuration")
     mode = st.radio(
-        "Modo de operação",
+        "Audit Mode",
         options=[
-            "Auditar URL ao vivo",
-            "Carregar Benchmark Pré-computado (Supabase vs. Firebase vs. Neon)",
+            "Audit Live URL",
+            "Load Pre-computed Benchmark (Supabase vs. Firebase vs. Neon)",
         ],
         index=0,
     )
 
-    if mode == "Auditar URL ao vivo":
+    if mode == "Audit Live URL":
         raw_input = st.text_area(
-            "URLs para auditar (uma por linha)",
+            "Enter URLs to audit (one per line)",
             value="https://supabase.com/docs/guides/database/overview",
             height=130,
-            help="Insira uma ou mais URLs (uma por linha) para auditar em tempo real.",
+            help="Enter one or more URLs (one per line) to audit in real time.",
         )
         timeout_sec = st.slider(
-            "Timeout HTTP (segundos)",
+            "HTTP Timeout (seconds)",
             min_value=5.0,
             max_value=30.0,
             value=float(DEFAULT_TIMEOUT),
             step=1.0,
+            help="Maximum time to wait for each HTTP response.",
         )
         run_clicked = st.button(
-            "Executar Auditoria AEO/GEO",
+            "Run AEO/GEO Audit",
             type="primary",
             width="stretch",
         )
@@ -575,31 +576,31 @@ with st.sidebar:
                     unique_urls.append(u)
 
             if not unique_urls:
-                st.warning("Informe pelo menos uma URL válida.")
+                st.warning("Please enter at least one valid URL.")
             else:
                 st.session_state["reports"] = run_live_audits(unique_urls, timeout_sec)
                 st.session_state["source_mode"] = "live"
     else:
         st.info(
-            "Carrega os relatórios JSON pré-computados salvos em `data/audits/` "
-            "(Supabase Docs, Supabase vs. Firebase, Neon Docs e Firebase Firestore)."
+            "Loads pre-computed JSON audit reports from `data/audits/` "
+            "(Supabase Docs, Supabase vs. Firebase, Neon Docs, and Firebase Firestore)."
         )
         if st.button(
-            "Carregar Benchmark",
+            "Load Benchmark",
             type="primary",
             width="stretch",
         ) or st.session_state.get("source_mode") != "precomputed":
             precomputed = load_precomputed_audits(AUDITS_DIR)
             if not precomputed:
-                st.error("Nenhum arquivo JSON encontrado em `data/audits/`.")
+                st.error("No JSON audit files found in `data/audits/`.")
             else:
                 st.session_state["reports"] = precomputed
                 st.session_state["source_mode"] = "precomputed"
 
     st.divider()
     st.caption(
-        "Motor 100% open-source reutilizando diretamente `auditor.py` "
-        "(RFC 9309 robots.txt, extruct JSON-LD e análise semântica RAG)."
+        "100% open-source engine powered directly by `auditor.py` "
+        "(RFC 9309 robots.txt, extruct JSON-LD, and semantic RAG analysis)."
     )
 
 
@@ -608,8 +609,8 @@ reports: list[PageAuditReport] = st.session_state.get("reports", [])
 
 if not reports:
     st.info(
-        "Selecione um modo na barra lateral e clique em **Executar Auditoria AEO/GEO** "
-        "ou carregue o **Benchmark Pré-computado** para visualizar os resultados."
+        "Select a mode in the sidebar and click **Run AEO/GEO Audit** "
+        "or load the **Pre-computed Benchmark** to view results."
     )
 else:
     render_top_kpis(reports)
@@ -617,7 +618,7 @@ else:
 
     # If multiple URLs were audited, show comparative overview table first
     if len(reports) > 1:
-        st.subheader("Resumo Comparativo")
+        st.subheader("Competitive Benchmark Overview")
         overview_rows = []
         for r in reports:
             bot_map = {b.bot: b.status for b in r.crawler_access.bot_results}
@@ -648,5 +649,5 @@ else:
     render_action_plan(reports)
 
     st.divider()
-    st.subheader("Exportar Relatório")
+    st.subheader("Export Report")
     render_downloads(reports)
